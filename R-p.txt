@@ -1,0 +1,119 @@
+# -------------------------------
+# SONG LIBRARY
+# -------------------------------
+
+library(dplyr)
+
+song_library <- data.frame(
+  artist = c(
+    rep("Eagles", 10),
+    rep("Guns N' Roses", 10),
+    rep("Queen", 10),
+    rep("Goo Goo Dolls", 10),
+    rep("Backstreet Boys", 10),
+    rep("Gary Moore", 10),
+    rep("Green Day", 10)
+  ),
+  
+  song = c(
+    # Eagles
+    "Hotel California", "Take It Easy", "Desperado", "One of These Nights", "Lyin' Eyes",
+    "New Kid in Town", "Peaceful Easy Feeling", "Tequila Sunrise", "Already Gone", "Life in the Fast Lane",
+    
+    # Guns N' Roses
+    "Sweet Child O' Mine", "November Rain", "Welcome to the Jungle", "Paradise City", "Don't Cry",
+    "Patience", "Knockin' on Heaven's Door", "Estranged", "Civil War", "You Could Be Mine",
+    
+    # Queen
+    "Bohemian Rhapsody", "Don't Stop Me Now", "We Will Rock You", "We Are the Champions", "Another One Bites the Dust",
+    "Somebody to Love", "Killer Queen", "Radio Ga Ga", "I Want to Break Free", "Under Pressure",
+    
+    # Goo Goo Dolls
+    "Iris", "Slide", "Name", "Black Balloon", "Broadway",
+    "Here Is Gone", "Better Days", "Give a Little Bit", "Stay With You", "Sympathy",
+    
+    # Backstreet Boys
+    "I Want It That Way", "Everybody", "As Long As You Love Me", "Quit Playing Games", "Shape of My Heart",
+    "Show Me the Meaning", "Larger Than Life", "Incomplete", "Drowning", "More Than That",
+    
+    # Gary Moore
+    "Still Got the Blues", "Parisienne Walkways", "Over the Hills", "Empty Rooms", "Midnight Blues",
+    "Oh Pretty Woman", "Walking by Myself", "The Loner", "Out in the Fields", "Cold Day in Hell",
+    
+    # Green Day
+    "Boulevard of Broken Dreams", "American Idiot", "Wake Me Up When September Ends", "21 Guns", "Holiday",
+    "Basket Case", "When I Come Around", "Good Riddance", "Brain Stew", "Longview"
+  ),
+  
+  length = sample(c("3:45","4:20","5:10","6:00","4:55"), 70, replace = TRUE),
+  release_year = sample(1970:2010, 70, replace = TRUE),
+  rating = sample(4:5, 70, replace = TRUE),
+  youtube = paste0("https://youtube.com/watch?v=", sample(100000:999999, 70)),
+  backstory = "This song became iconic and defined the artist's musical legacy.",
+  
+  stringsAsFactors = FALSE
+)
+
+# -------------------------------
+# ARTIST MESSAGES
+# -------------------------------
+
+artist_message <- function(artist) {
+  switch(artist,
+         "Eagles" = "Eagles defined classic rock harmony like no other band.",
+         "Guns N' Roses" = "Guns N' Roses brought raw energy and rebellion to rock.",
+         "Queen" = "Queen redefined musical creativity and stage performance.",
+         "Goo Goo Dolls" = "Goo Goo Dolls mastered emotional alternative rock.",
+         "Backstreet Boys" = "Backstreet Boys — still one of the biggest boy bands ever.",
+         "Gary Moore" = "Gary Moore was one of the greatest guitarists of all time.",
+         "Green Day" = "Green Day revolutionized punk rock for a new generation."
+  )
+}
+
+# -------------------------------
+# SONG ANALYZER FUNCTION
+# -------------------------------
+
+song_counter <- 0
+
+analyze_song <- function(song_name) {
+  
+  song_data <- song_library %>% filter(song == song_name)
+  
+  if(nrow(song_data) == 0) {
+    cat("Song not found.\n")
+    return()
+  }
+  
+  artist <- song_data$artist[1]
+  
+  # Increment counter
+  assign("song_counter", get("song_counter", envir = .GlobalEnv) + 1, envir = .GlobalEnv)
+  count <- get("song_counter", envir = .GlobalEnv)
+  
+  cat("\n🎧 SONG ANALYSIS\n")
+  cat("-------------------------\n")
+  cat("Artist:", artist, "\n")
+  cat("Song:", song_data$song, "\n")
+  cat("Length:", song_data$length, "\n")
+  cat("Release Year:", song_data$release_year, "\n")
+  cat("Rating:", song_data$rating, "/5\n")
+  cat("YouTube:", song_data$youtube, "\n")
+  cat("Backstory:", song_data$backstory, "\n\n")
+  
+  # Artist message
+  cat("💬 Artist Insight:\n")
+  cat(artist_message(artist), "\n\n")
+  
+  # Every 5 songs message
+  if(count %% 5 == 0) {
+    cat("✨ You have an exceptional yet great taste in music!\n")
+  }
+}
+
+# -------------------------------
+# EXAMPLE USAGE
+# -------------------------------
+
+# analyze_song("Hotel California")
+# analyze_song("Bohemian Rhapsody")
